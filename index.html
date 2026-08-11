@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Darlo ❤️</title>
+  <style>
+    body {
+      background-color: #ffe6eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .heart-container {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .heart {
+      background-color: #ff4d6d;
+      height: 100px;
+      width: 100px;
+      transform: rotate(-45deg);
+      animation: beat 1.2s infinite;
+      box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+    }
+
+    .heart:before, .heart:after {
+      content: "";
+      background-color: #ff4d6d;
+      border-radius: 50%;
+      height: 100px;
+      width: 100px;
+      position: absolute;
+    }
+
+    .heart:before {
+      top: -50px;
+      left: 0;
+    }
+
+    .heart:after {
+      left: 50px;
+      top: 0;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1) rotate(-45deg); }
+      50% { transform: scale(1.15) rotate(-45deg); }
+    }
+
+    .message {
+      margin-top: 80px;
+      font-size: 1.4rem;
+      color: #590d22;
+      font-weight: bold;
+      text-align: center;
+      padding: 0 20px;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart-container" onclick="changeText()">
+    <div class="heart"></div>
+  </div>
+  
+  <div class="message" id="msg">Darlo, is heart par tap kariye ✨</div>
+
+  <script>
+    const messages = [
+      "Meri Darlo ka mood off kyun hai? 🥺",
+      "Aapki ek smile mere poore din ko best bana deti hai... 😊",
+      "Kripya thoda sa smile kar dijiye na, Darlo! 🌸",
+      "Aap chahe kitne bhi upset ho, hum hamesha aapke sath hain ❤️ Love you so much 💗"
+    ];
+    let index = 0;
+
+    function changeText() {
+      index = (index + 1) % messages.length;
+      document.getElementById("msg").innerText = messages[index];
+    }
+  </script>
+
+</body>
+</html>
+
